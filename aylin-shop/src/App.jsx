@@ -1,30 +1,37 @@
-
-import { ShoppingBag } from 'lucide-react'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import Benefits from './components/Benefits'
 
 function App() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-background">
-      <div className="bg-white rounded-3xl shadow-lg p-10 text-center max-w-md">
+    <div className="min-h-screen bg-background">
 
-        <ShoppingBag
-          size={60}
-          className="mx-auto mb-5 text-primary"
-        />
+      <Navbar />
 
-        <h1 className="text-4xl font-bold text-primary">
-          Aylin Shop
-        </h1>
+      <main>
 
-        <p className="text-gray-500 mt-4">
-          Belleza, tecnología y mucho más.
-        </p>
+        <Hero />
 
-        <button className="mt-6 bg-primary text-white px-6 py-3 rounded-full hover:bg-violet-500 transition">
-          Descubrir productos
-        </button>
+        <Benefits />
 
-      </div>
-    </main>
+        <section
+          id="productos"
+          className="max-w-7xl mx-auto px-5 py-12 scroll-mt-52"
+        >
+
+          <h2 className="text-3xl font-bold text-dark text-center">
+            Productos destacados
+          </h2>
+
+          <p className="text-gray-500 text-center mt-3">
+            Descubrí nuestros favoritos.
+          </p>
+
+        </section>
+
+      </main>
+
+    </div>
   )
 }
 
