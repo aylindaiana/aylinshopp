@@ -1,21 +1,34 @@
 import { useState } from 'react'
-import {
-  ShoppingBag,
-  Menu,
-  X
-} from 'lucide-react'
+import { Link, NavLink } from 'react-router-dom'
+import { ShoppingBag, Menu, X } from 'lucide-react'
 
-const categories = [
-  'Inicio',
-  'Perfumería',
-  'Belleza',
-  'Tecnología',
-  'Accesorios',
-  'Hogar'
+import { categories } from '../data/categories'
+
+const navigation = [
+  {
+    name: 'Inicio',
+    path: '/'
+  },
+  {
+    name: 'Productos',
+    path: '/productos'
+  },
+  ...categories.map(category => ({
+    name: category.name,
+    path: `/categoria/${category.slug}`
+  }))
 ]
 
 function Navbar() {
+
   const [menuOpen, setMenuOpen] = useState(false)
+
+  const navClass = ({ isActive }) =>
+    `text-sm font-medium transition-colors ${
+      isActive
+        ? 'text-[#8966C5]'
+        : 'text-dark hover:text-[#8966C5]'
+    }`
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
@@ -29,7 +42,7 @@ function Navbar() {
       <div className="max-w-7xl mx-auto px-5 py-5 flex items-center justify-between">
 
         <button
-          className="md:hidden"
+          className="lg:hidden"
           aria-label="Abrir o cerrar menú"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
@@ -37,53 +50,68 @@ function Navbar() {
           {menuOpen ? <X /> : <Menu />}
         </button>
 
-        <a
-          href="/"
+        <Link
+          to="/"
+          onClick={() => setMenuOpen(false)}
           className="text-3xl font-bold text-primary tracking-tight"
         >
           aylin shop.
-        </a>
+        </Link>
 
-        <div className="flex items-center gap-5">
-          <button
-            aria-label="Carrito de compras"
-            className="relative"
-          >
-            <ShoppingBag size={25} />
+        <button
+          type="button"
+          disabled
+          aria-label="Carrito de compras próximamente"
+          className="relative disabled:cursor-not-allowed"
+        >
+          <ShoppingBag size={25} />
 
-            <span className="absolute -top-2 -right-2 bg-[#8966C5] text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-              0
-            </span>
-          </button>
-        </div>
+          <span className="absolute -top-2 -right-2 bg-[#8966C5] text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+            0
+          </span>
+        </button>
 
       </div>
 
-      {/* Categorías para escritorio */}
-      <nav className="hidden md:flex justify-center gap-8 border-t border-gray-100 py-4">
-        {categories.map((category) => (
-          <button
-            key={category}
-            className="text-sm font-medium hover:text-[#8966C5] transition"
+      {/* Navegación de escritorio */}
+      <nav className="hidden lg:flex justify-center gap-6 border-t border-gray-100 py-4">
+
+        {navigation.map(item => (
+
+          <NavLink
+            key={item.path}
+            to={item.path}
+            end={item.path === '/'}
+            className={navClass}
           >
-            {category}
-          </button>
+            {item.name}
+          </NavLink>
+
         ))}
+
       </nav>
 
-      {/* Menú para celulares */}
+      {/* Navegación móvil */}
       {menuOpen && (
-        <nav className="md:hidden border-t border-gray-100 px-5 py-4 flex flex-col gap-4">
-          {categories.map((category) => (
-            <button
-              key={category}
-              className="text-left hover:text-[#8966C5]"
+
+        <nav className="lg:hidden border-t border-gray-100 px-5 py-4 flex flex-col gap-4">
+
+          {navigation.map(item => (
+
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.path === '/'}
+              className={navClass}
               onClick={() => setMenuOpen(false)}
             >
-              {category}
-            </button>
+              {item.name}
+            </NavLink>
+
           ))}
+
         </nav>
+
       )}
 
     </header>

@@ -1,40 +1,57 @@
+import {
+  BrowserRouter,
+  Routes,
+  Route
+} from 'react-router-dom'
+
 import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import Benefits from './components/Benefits'
-import Categories from './components/Categories'
+import ScrollToTop from './components/ScrollToTop'
+
+import HomePage from './pages/HomePage'
+import CatalogPage from './pages/CatalogPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
   return (
-    <div className="min-h-screen bg-background">
+    <BrowserRouter>
 
-      <Navbar />
+      <ScrollToTop />
 
-      <main>
+      <div className="min-h-screen bg-background">
 
-        <Hero />
+        <Navbar />
 
-        <Benefits />
+        <main>
 
-        <Categories />
+          <Routes>
 
-        <section
-          id="productos"
-          className="max-w-7xl mx-auto px-5 py-12 scroll-mt-52"
-        >
+            <Route
+              path="/"
+              element={<HomePage />}
+            />
 
-          <h2 className="text-3xl font-bold text-dark text-center">
-            Productos destacados
-          </h2>
+            <Route
+              path="/productos"
+              element={<CatalogPage />}
+            />
 
-          <p className="text-gray-500 text-center mt-3">
-            Descubrí nuestros favoritos.
-          </p>
+            <Route
+              path="/categoria/:slug"
+              element={<CatalogPage />}
+            />
 
-        </section>
+            <Route
+              path="*"
+              element={<NotFoundPage />}
+            />
 
-      </main>
+          </Routes>
 
-    </div>
+        </main>
+
+      </div>
+
+    </BrowserRouter>
   )
 }
 

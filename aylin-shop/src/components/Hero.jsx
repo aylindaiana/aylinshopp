@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ArrowRight, Sparkles } from 'lucide-react'
 
 function Hero() {
@@ -34,15 +35,13 @@ function Hero() {
 
           </p>
 
-          <a
-            href="#productos"
-            className="inline-flex items-center gap-3 mt-6 bg-[#8966C5] hover:bg-[#7452AF] text-white px-6 py-3 rounded-full font-medium transition-colors"
-          >
-
+        <Link
+        to="/productos"
+        className="inline-flex items-center gap-3 mt-6 bg-[#8966C5] hover:bg-[#7452AF] text-white px-6 py-3 rounded-full font-medium transition-colors"
+        >
             Explorar productos
-            <ArrowRight size={18} />
-
-          </a>
+        <ArrowRight size={18} />
+        </Link>
 
         </div>
 
