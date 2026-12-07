@@ -14,3 +14,8 @@ body {
   color: #24212B;
   font-family: Arial, sans-serif;
 }
+/* para ocultar el botón nativo de limpieza del buscador */
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}

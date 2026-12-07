@@ -10,6 +10,7 @@ import ScrollToTop from './components/ScrollToTop'
 import HomePage from './pages/HomePage'
 import CatalogPage from './pages/CatalogPage'
 import NotFoundPage from './pages/NotFoundPage'
+import ProductDetailPage from './pages/ProductDetailPage'
 
 function App() {
   return (
@@ -40,6 +41,10 @@ function App() {
               element={<CatalogPage />}
             />
 
+            <Route
+              path="/producto/:id"
+              element={<ProductDetailPage />}
+            />
             <Route
               path="*"
               element={<NotFoundPage />}
