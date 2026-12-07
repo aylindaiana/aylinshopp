@@ -1,6 +1,7 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Benefits from './components/Benefits'
+import Categories from './components/Categories'
 
 function App() {
   return (
@@ -13,6 +14,8 @@ function App() {
         <Hero />
 
         <Benefits />
+
+        <Categories />
 
         <section
           id="productos"

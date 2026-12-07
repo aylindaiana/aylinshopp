@@ -2,53 +2,58 @@ import { ArrowRight, Sparkles } from 'lucide-react'
 
 function Hero() {
   return (
-    <section className="max-w-7xl mx-auto px-5 py-8">
+    <section className="max-w-7xl mx-auto px-4 md:px-6 py-6">
 
-      <div className="relative overflow-hidden rounded-3xl bg-secondary grid md:grid-cols-2 items-center">
+      <div className="grid md:grid-cols-2 overflow-hidden rounded-3xl bg-[#F0E8FA]">
 
-        {/* Contenido del banner */}
-        <div className="p-8 md:p-14 lg:p-16">
+        {/* Contenido principal */}
+        <div className="flex flex-col justify-center items-start p-7 md:p-9 lg:p-12">
 
-          <span className="inline-flex items-center gap-2 bg-white/70 text-violet-700 px-4 py-2 rounded-full text-xs font-semibold">
+          <span className="inline-flex items-center gap-2 bg-white/80 text-[#7954B3] px-4 py-2 rounded-full text-xs font-semibold">
 
             <Sparkles size={15} />
-
             ESPECIAL NAVIDAD 2026
 
           </span>
 
-          <h1 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-bold text-dark leading-tight">
+          <h1 className="mt-5 text-3xl md:text-4xl xl:text-5xl font-bold text-dark leading-tight tracking-tight">
+
             Pequeños detalles,
-            <span className="block text-violet-700">
+
+            <span className="block text-[#8966C5]">
               grandes sonrisas.
             </span>
+
           </h1>
 
-          <p className="mt-6 text-gray-600 text-base md:text-lg max-w-md leading-relaxed">
+          <p className="mt-5 text-gray-600 text-base leading-relaxed max-w-md">
+
             Descubrí regalos especiales en belleza,
             perfumería, tecnología y mucho más.
             Encontrá ese detalle que hace la diferencia.
+
           </p>
 
           <a
             href="#productos"
-            className="inline-flex items-center gap-3 mt-8 bg-violet-700 hover:bg-violet-800 text-white px-7 py-4 rounded-full font-medium transition-colors"
+            className="inline-flex items-center gap-3 mt-6 bg-[#8966C5] hover:bg-[#7452AF] text-white px-6 py-3 rounded-full font-medium transition-colors"
           >
-            Explorar productos
 
-            <ArrowRight size={20} />
+            Explorar productos
+            <ArrowRight size={18} />
 
           </a>
 
         </div>
 
-        {/* Imagen del banner */}
-        <div className="h-72 md:h-full min-h-72 bg-violet-200">
+        {/* Imagen promocional */}
+        <div className="relative h-72 md:h-auto md:min-h-[420px]">
 
           <img
             src="/images/banners/navidad.webp"
-            alt="Selección de regalos navideños de Aylin Shop"
-            className="w-full h-full object-cover"
+            alt="Inspiración de regalos navideños en tonos lilas"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+            fetchPriority="high"
           />
 
         </div>

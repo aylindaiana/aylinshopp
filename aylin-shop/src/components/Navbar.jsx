@@ -21,7 +21,7 @@ function Navbar() {
     <header className="bg-white shadow-sm sticky top-0 z-50">
 
       {/* Barra promocional */}
-      <div className="bg-violet-600 text-white text-center py-2 px-4 text-xs">
+      <div className="bg-[#8966C5] text-white text-center py-2 px-4 text-xs">
         Encontrá el regalo perfecto para esta Navidad ♡
       </div>
 
@@ -51,7 +51,7 @@ function Navbar() {
           >
             <ShoppingBag size={25} />
 
-            <span className="absolute -top-2 -right-2 bg-violet-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+            <span className="absolute -top-2 -right-2 bg-[#8966C5] text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
               0
             </span>
           </button>
@@ -64,7 +64,7 @@ function Navbar() {
         {categories.map((category) => (
           <button
             key={category}
-            className="text-sm font-medium hover:text-violet-600 transition"
+            className="text-sm font-medium hover:text-[#8966C5] transition"
           >
             {category}
           </button>
@@ -77,7 +77,7 @@ function Navbar() {
           {categories.map((category) => (
             <button
               key={category}
-              className="text-left hover:text-violet-600"
+              className="text-left hover:text-[#8966C5]"
               onClick={() => setMenuOpen(false)}
             >
               {category}
