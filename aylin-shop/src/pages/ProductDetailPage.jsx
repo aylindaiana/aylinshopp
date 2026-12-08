@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import {
+  Package,
   ShoppingBag,
-  CheckCircle,
-  ArrowLeft
+  CheckCircle
 } from 'lucide-react'
 
 import { products } from '../data/products'

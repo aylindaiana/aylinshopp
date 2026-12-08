@@ -60,18 +60,18 @@ function Navbar() {
           aylin shop.
         </Link>
 
-        <button
-          type="button"
-          disabled
-          aria-label="Carrito de compras próximamente"
-          className="relative disabled:cursor-not-allowed"
+        <Link
+        to="/carrito"
+        onClick={() => setMenuOpen(false)}
+        aria-label={`Carrito con ${totalItems} unidades`}
+        className="relative hover:text-[#8966C5] transition-colors"
         >
-          <ShoppingBag size={25} />
+        <ShoppingBag size={25} />
 
-          <span className="absolute -top-2 -right-2 bg-[#8966C5] text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-            0
-          </span>
-        </button>
+        <span className="absolute -top-2 -right-2 bg-[#8966C5] text-white text-xs rounded-full min-w-5 h-5 px-1 flex items-center justify-center">
+            {totalItems}
+        </span>
+        </Link>
 
       </div>
 
