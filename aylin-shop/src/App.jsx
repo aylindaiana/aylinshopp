@@ -4,59 +4,73 @@ import {
   Route
 } from 'react-router-dom'
 
+import CartProvider from './context/CartProvider'
+
 import Navbar from './components/Navbar'
 import ScrollToTop from './components/ScrollToTop'
 
 import HomePage from './pages/HomePage'
 import CatalogPage from './pages/CatalogPage'
-import NotFoundPage from './pages/NotFoundPage'
 import ProductDetailPage from './pages/ProductDetailPage'
+import NotFoundPage from './pages/NotFoundPage'
+
+import CartPage from './pages/CartPage'
 
 function App() {
   return (
-    <BrowserRouter>
+    <CartProvider>
 
-      <ScrollToTop />
+      <BrowserRouter>
 
-      <div className="min-h-screen bg-background">
+        <ScrollToTop />
 
-        <Navbar />
+        <div className="min-h-screen bg-background">
 
-        <main>
+          <Navbar />
 
-          <Routes>
+          <main>
 
-            <Route
-              path="/"
-              element={<HomePage />}
-            />
+            <Routes>
 
-            <Route
-              path="/productos"
-              element={<CatalogPage />}
-            />
+              <Route
+                path="/"
+                element={<HomePage />}
+              />
 
-            <Route
-              path="/categoria/:slug"
-              element={<CatalogPage />}
-            />
+              <Route
+                path="/productos"
+                element={<CatalogPage />}
+              />
 
-            <Route
-              path="/producto/:id"
-              element={<ProductDetailPage />}
-            />
-            <Route
-              path="*"
-              element={<NotFoundPage />}
-            />
+              <Route
+                path="/categoria/:slug"
+                element={<CatalogPage />}
+              />
 
-          </Routes>
+              <Route
+                path="/producto/:id"
+                element={<ProductDetailPage />}
+              />
 
-        </main>
+              <Route
+                path="*"
+                element={<NotFoundPage />}
+              />
+              
+              <Route
+                path="/carrito"
+                element={<CartPage />}
+              />
 
-      </div>
+            </Routes>
 
-    </BrowserRouter>
+          </main>
+
+        </div>
+
+      </BrowserRouter>
+
+    </CartProvider>
   )
 }
 

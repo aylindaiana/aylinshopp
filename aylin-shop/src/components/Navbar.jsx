@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom'
 import { ShoppingBag, Menu, X } from 'lucide-react'
 
 import { categories } from '../data/categories'
+import { useCart } from '../hooks/useCart'
 
 const navigation = [
   {
@@ -22,6 +23,7 @@ const navigation = [
 function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false)
+  const { totalItems } = useCart()
 
   const navClass = ({ isActive }) =>
     `text-sm font-medium transition-colors ${
